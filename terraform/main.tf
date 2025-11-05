@@ -75,7 +75,7 @@ resource "aws_instance" "app_server" {
   ami           = "ami-0c55b159cbfafe1f0"  
   instance_type = "t3.micro"
   
-  key_name = "my-key"  
+  key_name = "test-keypair"  
   
   vpc_security_group_ids = [aws_security_group.app_sg.id]
   
@@ -92,7 +92,7 @@ resource "aws_instance" "app_server" {
               
               # Clone repo - hardcoded
               cd /home/ec2-user
-              git clone https://github.com/example/expenses-api.git
+              git clone https://github.com/IamShammi/test-2/expenses-api.git
               cd expenses-api
               
               # Start containers
