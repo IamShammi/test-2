@@ -82,29 +82,29 @@ resource "aws_instance" "app_server" {
   user_data = <<-EOF
               #!/bin/bash
               yum update -y
-              yum install -y docker
-              service docker start
-              usermod -a -G docker ec2-user
-              
+              yum install -y docker git maven java-17-amazon-corretto
+
+              systemctl start docker
+              systemctl enable docker
+              usermod -aG docker ec2-user
+
               # Install docker-compose
               curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
               chmod +x /usr/local/bin/docker-compose
-              
-              # Clone repo - hardcoded
+
+              # Clone your GitHub repository
               cd /home/ec2-user
-              git clone https://github.com/IamShammi/test-2/expenses-api.git
-              cd expenses-api
-              
+              git clone https://github.com/IamShammi/test-2.git
+              cd test-2/expenses-api
+
               # Start containers
               docker-compose up -d
-              
-              # Install Java and run app - assumes Java implementation
-              yum install -y java-21-amazon-corretto
+
+              # Build and run the Java app
               cd java-expenses
-              ./mvnw package
+              mvn clean package -DskipTests
               java -jar target/expenses-api.jar &
               EOF
-  
   tags = {
     Name = "expenses-api-server"
   }  
